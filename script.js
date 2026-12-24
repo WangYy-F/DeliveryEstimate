@@ -67,24 +67,15 @@ for (let i = 1; i <= 6; i++) {
 function updateResult() {
     // Get the selected area from the dropdown
     const selectedArea = document.getElementById('area-select').value;
-    const selectedMethod = document.getElementById('method-select').value;
 
     //const selectedArea = areaSelect.value;
     const selectedAreaText = areaSelect.options[areaSelect.selectedIndex].text;
 
     // Generate file paths for 2019 and 2021 based on the selected area
-    if (selectedMethod === 'nn'){
-        areaToCsvPath2019[selectedArea] = `Result/${selectedAreaText}_prediction_nn.csv`;
-        areaToCTPath2019[selectedArea] = `Result/${selectedAreaText}_CTresult_nn.csv`;
-        areaToCsvPath2021[selectedArea] = `Result/${selectedAreaText}_prediction_2021_nn.csv`;
-        areaToCTPath2021[selectedArea] = `Result/${selectedAreaText}_CTresult_2021_nn.csv`;
-    }
-    else{
-        areaToCsvPath2019[selectedArea] = `Result/${selectedAreaText}_prediction.csv`;
-        areaToCTPath2019[selectedArea] = `Result/${selectedAreaText}_CTresult.csv`;
-        areaToCsvPath2021[selectedArea] = `Result/${selectedAreaText}_prediction_2021.csv`;
-        areaToCTPath2021[selectedArea] = `Result/${selectedAreaText}_CTresult_2021.csv`;
-    }
+    areaToCsvPath2019[selectedArea] = `Result/${selectedAreaText}_prediction.csv`;
+    areaToCTPath2019[selectedArea] = `Result/${selectedAreaText}_CTresult.csv`;
+    areaToCsvPath2021[selectedArea] = `Result/${selectedAreaText}_prediction_2021.csv`;
+    areaToCTPath2021[selectedArea] = `Result/${selectedAreaText}_CTresult_2021.csv`;
 
     const selectedYear = document.getElementById('year-select').value;
 
@@ -136,7 +127,7 @@ function updateResult() {
                 const weightedAverage = weightedSum / sumOfWeights;
 
                 // Round and display the result
-                const roundedResult = Math.round(weightedAverage);
+                const roundedResult = weightedAverage.toFixed(1);
                 document.getElementById("value").textContent = roundedResult;
 
                 // Calculate and display the sum of population results
@@ -226,7 +217,6 @@ function handleYearChange() {
 
 // Add an event listener to the year select dropdown
 const yearSelect = document.getElementById('year-select');
-const methodSelect = document.getElementById('method-select');
 const areaSelect = document.getElementById('area-select');
 const columnSelect = document.getElementById('column-select');
 const columnResultValue = document.getElementById('column-result-value');
@@ -240,7 +230,6 @@ const areaToCTPath2021 = {};
 
 yearSelect.addEventListener('change', handleYearChange);
 
-methodSelect.addEventListener('change', handleYearChange);
 
 areaSelect.addEventListener('change', updateResult); // Update the result when the area is changed
 

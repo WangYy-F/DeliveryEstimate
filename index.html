@@ -14,13 +14,6 @@
             <option value="2021">2021</option>
         </select>
     </div>
-    <div class="method-selector">
-        <label for="method-select">Analytical Model:</label>
-        <select id="method-select">
-            <option value="gb">Gradient Boosting Regressor</option>
-            <option value="nn">Nearest Neighbors Matching</option>
-        </select>
-    </div>
     <div class="area-selector">
         <label for="area-select">Select Geographical Area:</label>
         <select id="area-select">
@@ -33,11 +26,13 @@
             <option value="16740">Charlotte-Concord-Gastonia, NC-SC</option>
             <option value="16980">Chicago-Naperville-Elgin, IL-IN</option>
             <option value="17140">Cincinnati, OH-KY-IN</option>
+            <option value="17410">Cleveland, OH</option>
             <option value="18140">Columbus, OH</option>
             <option value="19100">Dallas-Fort Worth-Arlington, TX</option>
             <option value="19740">Denver-Aurora-Centennial, CO</option>
             <option value="19820">Detroit-Warren-Dearborn, MI</option>
             <option value="24340">Grand Rapids-Wyoming-Kentwood, MI</option>
+            <option value="25540">Hartford-West Hartford-East Hartford, CT</option>
             <option value="26420">Houston-Pasadena-The Woodlands, TX</option>
             <option value="26900">Indianapolis-Carmel-Greenwood, IN</option>
             <option value="27260">Jacksonville, FL</option>
@@ -74,7 +69,6 @@
             <option value="45300">Tampa-St. Petersburg-Clearwater, FL</option>
             <option value="47260">Virginia Beach-Chesapeake-Norfolk, VA-NC</option>
             <option value="47900">Washington-Arlington-Alexandria, DC-VA-MD-WV</option>
-            <!-- Add options for other geographical areas as needed -->
         </select>
     </div>
     <div class="container">
@@ -122,8 +116,8 @@
                 <input id="slider6" type="range" class="slider" min="0" max="2" value="0">
             </div>
         </div>
-        <p id="result">Result: <span id="value">-</span></p>
-        <p id="population">Selected Profile Population in this CBSA: <span id="pop_value">-</span></p>
+        <p id="result">Result (deliveries per resident in 30 days): <span id="value">-</span></p>
+        <p id="population">Selected Profile Population in this CBSA (household residents aged 16 or older): <span id="pop_value">-</span></p>
     </div>
     <div class="spacer"></div>
     <div class="dropdown">
@@ -139,7 +133,10 @@
         <p id="column-value">Total Delivery (Interval Estimate): <span id="column-result-value">-</span></p>
     </div>
     <div class="column-result-pop">
-        <p id="column-value-pop">Total Population: <span id="column-result-value-pop">-</span></p>
+        <p id="column-value-pop">Household Residents Aged 16 or Older: <span id="column-result-value-pop">-</span></p>
+    </div>
+    <div class="note">
+        <p>Estimates of online purchases delivered to household residents aged 16 or older in 30 days, for 52 metropolitan areas in 2019 and 2021 (version 3.0.0 of the estimation code, December 2026). The result for a profile is the average number of deliveries per resident with the selected attributes. The interval for a census tract is a 95% bootstrap interval; when several tracts are selected, their bounds are added. Estimates for 2019 use 2010 census tract boundaries, and estimates for 2021 use 2020 boundaries.</p>
     </div>
     <script src="script.js"></script>
 </body>
